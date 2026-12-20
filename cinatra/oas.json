@@ -771,8 +771,11 @@
         "cinatra": {
           "riskClass": "read_only",
           "requiresApproval": false,
+          "tools": [
+            "web_search"
+          ],
           "packageName": "@cinatra-ai/web-scrape-agent",
-          "description": "Single ApiNode \u2192 /api/llm-bridge. The agent's operating instructions are inline in data.system (no embedded skill bundle) and injects the web_search tool via metadata.cinatra.toolboxes. The LLM uses web_search to fetch each URL and aggregates structured items per outputSchema."
+          "description": "Single ApiNode \u2192 /api/llm-bridge. The agent's operating instructions are inline in data.system (no embedded skill bundle) and attaches the built-in web_search tool through data.toolbox_ids. metadata.cinatra.tools declares what the step is offered, by the built-in kind of the tool: web_search for the search, and no other tool. The LLM uses web_search to fetch each URL and aggregates structured items per outputSchema."
         }
       }
     },
